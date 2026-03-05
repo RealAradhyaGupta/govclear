@@ -1,0 +1,1 @@
+export default function ReportClaim() { return <div><h1>Report Claim</h1></div>; }

@@ -1,0 +1,13 @@
+{
+  "name": "govclear",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run citizen\" \"npm run admin\"",
+    "server": "cd server && npm run dev",
+    "citizen": "cd client-citizen && npm run dev",
+    "admin": "cd client-admin && npx http-server . -p 4200 -c-1 --silent"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

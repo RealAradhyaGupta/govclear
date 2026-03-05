@@ -1,0 +1,7 @@
+node_modules/
+server/uploads/*
+!server/uploads/.gitkeep
+server/.env
+client-citizen/.env
+client-citizen/dist/
+.DS_Store
