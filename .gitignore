@@ -4,4 +4,4 @@ server/uploads/*
 server/.env
 client-citizen/.env
 client-citizen/dist/
-.DS_Store
+.DS_Store.antigravity/
