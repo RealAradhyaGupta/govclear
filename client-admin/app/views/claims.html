@@ -1,0 +1,127 @@
+<div class="d-flex">
+    <ng-include src="'app/views/partials/sidebar.html'"></ng-include>
+    <div class="main-content flex-grow-1 p-4">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="mb-0 fw-bold text-navy">Claims Management</h4>
+                <p class="text-muted mb-0" style="font-size:14px;">{{claims.length}} claims shown</p>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card-section mb-3">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" style="font-size:12px;">Search</label>
+                    <input type="text" class="form-control form-control-sm" ng-model="filters.search"
+                        placeholder="Claim ID or citizen name" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold" style="font-size:12px;">Status</label>
+                    <select class="form-select form-select-sm" ng-model="filters.status">
+                        <option value="">All Status</option>
+                        <option>Pending</option>
+                        <option>Under Review</option>
+                        <option>In Progress</option>
+                        <option>Resolved</option>
+                        <option>Rejected</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold" style="font-size:12px;">Type</label>
+                    <select class="form-select form-select-sm" ng-model="filters.type">
+                        <option value="">All Types</option>
+                        <option>Road Damage</option>
+                        <option>Water Supply</option>
+                        <option>Electricity</option>
+                        <option>Sanitation</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold" style="font-size:12px;">Priority</label>
+                    <select class="form-select form-select-sm" ng-model="filters.priority">
+                        <option value="">All Priority</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Critical</option>
+                    </select>
+                </div>
+                <div class="col-md-1">
+                    <button class="btn btn-sm btn-teal w-100" ng-click="search()">Search</button>
+                </div>
+                <div class="col-md-1">
+                    <button class="btn btn-sm btn-outline-secondary w-100" ng-click="reset()">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="card-section">
+            <div class="table-responsive">
+                <table class="table table-hover table-sm mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Citizen</th>
+                            <th>Email</th>
+                            <th>Type</th>
+                            <th>City</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Update Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-if="loading">
+                            <td colspan="10" class="text-center py-4 text-muted">Loading…</td>
+                        </tr>
+                        <tr ng-repeat="claim in claims" ng-if="!loading">
+                            <td><span class="font-monospace" style="font-size:12px;">{{claim.claimId}}</span></td>
+                            <td style="font-size:13px;">{{claim.citizenName}}</td>
+                            <td style="font-size:12px;color:#6B7280;">{{claim.citizenEmail}}</td>
+                            <td style="font-size:13px;">{{claim.incidentType}}</td>
+                            <td style="font-size:13px;">{{claim.location.city}}</td>
+                            <td style="font-size:13px;">{{claim.createdAt | date:'dd MMM yyyy'}}</td>
+                            <td><span class="status-badge {{getStatusClass(claim.status)}}">{{claim.status}}</span></td>
+                            <td><span class="badge priority-{{claim.priority | lowercase}}">{{claim.priority}}</span>
+                            </td>
+                            <td>
+                                <select class="form-select form-select-sm" style="font-size:12px;min-width:130px;"
+                                    ng-model="claim.status" ng-change="quickUpdateStatus(claim.claimId, claim.status)">
+                                    <option>Pending</option>
+                                    <option>Under Review</option>
+                                    <option>In Progress</option>
+                                    <option>Resolved</option>
+                                    <option>Rejected</option>
+                                </select>
+                            </td>
+                            <td>
+                                <a href="#!/claim/{{claim.claimId}}" class="btn btn-sm btn-outline-secondary"
+                                    style="font-size:12px;">View</a>
+                            </td>
+                        </tr>
+                        <tr ng-show="!loading && claims.length === 0">
+                            <td colspan="10" class="text-center text-muted py-4">No claims found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-end align-items-center gap-2 mt-3" style="font-size:13px;">
+                <span class="text-muted">Page {{page}} of {{totalPages}}</span>
+                <button class="btn btn-sm btn-outline-secondary" ng-click="prevPage()" ng-disabled="page === 1">←
+                    Prev</button>
+                <button class="btn btn-sm btn-outline-secondary" ng-click="nextPage()"
+                    ng-disabled="page === totalPages">Next →</button>
+            </div>
+        </div>
+
+    </div>
+</div>

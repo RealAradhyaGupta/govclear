@@ -1,0 +1,191 @@
+<div class="d-flex">
+    <ng-include src="'app/views/partials/sidebar.html'"></ng-include>
+    <div class="main-content flex-grow-1 p-4">
+
+        <!-- Back -->
+        <a href="#!/claims" class="btn btn-sm btn-outline-secondary mb-4">← Back to Claims</a>
+
+        <div class="row g-4" ng-if="claim">
+            <!-- LEFT column -->
+            <div class="col-md-8">
+
+                <!-- Claim header -->
+                <div class="card-section mb-3">
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <span class="font-monospace fw-bold text-navy" style="font-size:18px;">{{claim.claimId}}</span>
+                        <span class="badge bg-light text-dark border">{{claim.incidentType}}</span>
+                        <span class="badge priority-{{claim.priority | lowercase}}">{{claim.priority}}</span>
+                        <span class="status-badge ms-auto {{getStatusClass(claim.status)}}">{{claim.status}}</span>
+                    </div>
+                </div>
+
+                <!-- Citizen info -->
+                <div class="card-section mb-3">
+                    <p class="fw-semibold text-navy mb-3" style="font-size:14px;">Citizen Information</p>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="text-muted"
+                                style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">Name</div>
+                            <div class="fw-semibold">{{claim.citizenName}}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-muted"
+                                style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">Email</div>
+                            <div>{{claim.citizenEmail}}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-muted"
+                                style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">Phone</div>
+                            <div>{{claim.citizenPhone || '—'}}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Incident info -->
+                <div class="card-section mb-3">
+                    <p class="fw-semibold text-navy mb-3" style="font-size:14px;">Incident Details</p>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="text-muted" style="font-size:11px;text-transform:uppercase;">Type</div>
+                            <div class="fw-semibold">{{claim.incidentType}}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-muted" style="font-size:11px;text-transform:uppercase;">Date Reported</div>
+                            <div>{{claim.createdAt | date:'dd MMM yyyy, hh:mm a'}}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-muted" style="font-size:11px;text-transform:uppercase;">City</div>
+                            <div>{{claim.location.city}}, {{claim.location.state}}</div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="text-muted" style="font-size:11px;text-transform:uppercase;">Address</div>
+                            <div>{{claim.location.address}}, {{claim.location.pincode}}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="card-section mb-3">
+                    <p class="fw-semibold text-navy mb-2" style="font-size:14px;">Description</p>
+                    <p class="text-muted mb-0" style="font-size:14px;line-height:1.7;">{{claim.description || '—'}}</p>
+                </div>
+
+                <!-- Evidence Files -->
+                <div class="card-section mb-3" ng-show="claim.evidenceFiles && claim.evidenceFiles.length > 0">
+                    <p class="fw-semibold text-navy mb-3" style="font-size:14px;">Evidence Files</p>
+                    <div class="d-flex align-items-center gap-3 py-2 border-bottom"
+                        ng-repeat="file in claim.evidenceFiles">
+                        <span class="material-symbols-outlined text-teal">attach_file</span>
+                        <span style="flex:1;font-size:13px;">{{file.originalname || file.filename || file}}</span>
+                        <a href="{{getFileUrl(file.filename || file)}}" target="_blank"
+                            class="btn btn-sm btn-outline-secondary">
+                            Download
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Activity timeline -->
+                <div class="card-section">
+                    <p class="fw-semibold text-navy mb-3" style="font-size:14px;">Activity Timeline</p>
+                    <div ng-if="!claim.statusHistory || claim.statusHistory.length === 0" class="text-muted"
+                        style="font-size:13px;">
+                        No activity yet.
+                    </div>
+                    <div ng-repeat="item in claim.statusHistory | orderBy:'-changedAt'" class="d-flex gap-3 mb-3">
+                        <div class="timeline-dot mt-1" ng-style="{'background-color': getDotColor(item.newStatus)}">
+                        </div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;">
+                                Status changed to <strong>{{item.newStatus}}</strong>
+                            </div>
+                            <div style="font-size:12px;color:#6B7280;">
+                                By {{item.changedBy.name || 'System'}} &middot; {{item.changedAt | date:'dd MMM yyyy,
+                                hh:mm a'}}
+                            </div>
+                            <div ng-show="item.note" class="mt-1 p-2 rounded"
+                                style="background:#F8FAFC;font-size:12px;color:#374151;">
+                                "{{item.note}}"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /col-md-8 -->
+
+            <!-- RIGHT column -->
+            <div class="col-md-4">
+
+                <!-- Status Update -->
+                <div class="card-section mb-3">
+                    <div class="mb-3">
+                        <span class="status-badge {{getStatusClass(claim.status)}}">{{claim.status}}</span>
+                    </div>
+                    <p class="fw-semibold mb-2" style="font-size:14px;">Update Status</p>
+                    <select class="form-select form-select-sm mb-2" ng-model="statusUpdate.status">
+                        <option value="">— Choose new status —</option>
+                        <option>Pending</option>
+                        <option>Under Review</option>
+                        <option>In Progress</option>
+                        <option>Resolved</option>
+                        <option>Rejected</option>
+                    </select>
+                    <textarea class="form-control form-control-sm mb-3" rows="3" ng-model="statusUpdate.note"
+                        placeholder="Add a note (optional)"></textarea>
+                    <button class="btn btn-teal btn-sm w-100" ng-click="updateStatus()"
+                        ng-disabled="!statusUpdate.status">Update Status</button>
+                    <div class="alert alert-success py-2 mt-2" style="font-size:13px;" ng-show="successMsg">
+                        {{successMsg}}</div>
+                    <div class="alert alert-danger py-2 mt-2" style="font-size:13px;" ng-show="errorMsg">{{errorMsg}}
+                    </div>
+                </div>
+
+                <!-- Officer Assignment -->
+                <div class="stat-card mt-3">
+                    <h6 class="fw-semibold text-navy mb-3">
+                        <span class="material-symbols-outlined"
+                            style="font-size:18px;vertical-align:middle">badge</span>
+                        Assign Officer
+                    </h6>
+
+                    <div class="mb-3 p-2 rounded" style="background:#F8FAFC;font-size:13px">
+                        Currently assigned:
+                        <strong class="text-navy">{{claim.assignedTo.name || 'Unassigned'}}</strong>
+                        <span ng-show="claim.assignedTo.department" class="text-muted">
+                            — {{claim.assignedTo.department}}
+                        </span>
+                    </div>
+
+                    <label class="form-label fw-semibold" style="font-size:13px">Select Officer</label>
+                    <select class="form-select mb-2" ng-model="assignment.officerId" style="font-size:14px;height:44px">
+                        <option value="">— Choose an officer —</option>
+                        <option ng-repeat="o in officers" value="{{o._id}}">{{o.name}} — {{o.department}}</option>
+                    </select>
+
+                    <div style="font-size:12px;color:#6B7280;margin-bottom:12px">
+                        Selected ID: {{assignment.officerId || 'none'}}
+                    </div>
+
+                    <div class="alert alert-danger py-2 mb-2" style="font-size:13px" ng-show="assignError">
+                        <span class="material-symbols-outlined"
+                            style="font-size:14px;vertical-align:middle">error</span>
+                        {{assignError}}
+                    </div>
+                    <div class="alert alert-success py-2 mb-2" style="font-size:13px" ng-show="assignMessage">
+                        <span class="material-symbols-outlined"
+                            style="font-size:14px;vertical-align:middle">check_circle</span>
+                        {{assignMessage}}
+                    </div>
+
+                    <button class="btn w-100 fw-semibold text-white"
+                        style="background:#0D7377;height:44px;font-size:14px" ng-click="assignOfficer()">
+                        Assign Officer
+                    </button>
+                </div>
+
+            </div><!-- /col-md-4 -->
+        </div><!-- /row -->
+
+        <div ng-if="!claim" class="text-center py-5 text-muted">Loading claim…</div>
+
+    </div>
+</div>

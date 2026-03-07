@@ -1,0 +1,43 @@
+<div class="sidebar d-flex flex-column py-4">
+    <!-- Branding -->
+    <div class="px-4 mb-4 d-flex align-items-center gap-2">
+        <span class="material-symbols-outlined text-teal" style="font-size:28px;">account_balance</span>
+        <span style="font-size:18px;font-weight:700;color:white;">
+            Gov<span class="text-teal">Clear</span>
+        </span>
+    </div>
+
+    <div class="px-3 mb-2"
+        style="font-size:11px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:1px;">Main Menu</div>
+
+    <a href="#!/dashboard" class="nav-link-item" ng-class="{active: isActive('/dashboard')}">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+    </a>
+    <a href="#!/claims" class="nav-link-item" ng-class="{active: isActive('/claims')}">
+        <span class="material-symbols-outlined">assignment</span> Claims
+    </a>
+    <a href="#!/officers" class="nav-link-item" ng-class="{active: isActive('/officers')}">
+        <span class="material-symbols-outlined">badge</span> Officers
+    </a>
+
+    <!-- User footer -->
+    <div class="mt-auto px-3">
+        <div class="d-flex align-items-center gap-2 p-3" style="border-top:1px solid rgba(255,255,255,0.1);">
+            <div class="rounded-circle bg-teal d-flex align-items-center justify-content-center"
+                style="width:36px;height:36px;flex-shrink:0;">
+                <span class="material-symbols-outlined text-white" style="font-size:18px;">person</span>
+            </div>
+            <div style="flex:1;min-width:0;">
+                <div
+                    style="font-size:13px;font-weight:600;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    {{official.name}}
+                </div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.5);">{{official.role}}</div>
+            </div>
+            <button class="btn btn-link p-0" ng-click="logout()" title="Sign out">
+                <span class="material-symbols-outlined"
+                    style="color:rgba(255,255,255,0.4);font-size:20px;">logout</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,1 +1,6 @@
-export default function ReportClaim() { return <div><h1>Report Claim</h1></div>; }
+import React from 'react';
+import ReportIncident from '../components/ReportIncident';
+
+export default function ReportClaim() {
+    return <ReportIncident />;
+}

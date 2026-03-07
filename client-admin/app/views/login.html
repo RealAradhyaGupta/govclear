@@ -1,0 +1,40 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background-color:#1B2A4A;">
+    <div class="bg-white rounded-3 shadow-lg p-5" style="width:400px;">
+        <!-- Logo -->
+        <div class="text-center mb-1">
+            <span class="material-symbols-outlined text-teal"
+                style="font-size:40px;vertical-align:middle;">account_balance</span>
+            <span style="font-size:22px;font-weight:700;color:#1B2A4A;vertical-align:middle;">
+                Gov<span style="color:#0D7377;">Clear</span>
+            </span>
+        </div>
+        <p class="text-center text-muted mb-4" style="font-size:13px;">Admin Portal</p>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="font-size:13px;">Registered Email</label>
+            <input type="email" class="form-control" style="height:48px;" ng-model="credentials.email"
+                placeholder="admin@govclear.gov" />
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+            <label class="form-label fw-semibold" style="font-size:13px;">Password</label>
+            <input type="password" class="form-control" style="height:48px;" ng-model="credentials.password"
+                ng-keyup="$event.keyCode==13&&login()" placeholder="••••••••" />
+        </div>
+
+        <!-- Error -->
+        <div class="alert alert-danger py-2" style="font-size:13px;" ng-show="error">{{error}}</div>
+
+        <!-- Submit -->
+        <button class="btn btn-teal w-100 fw-semibold" style="height:48px;" ng-click="login()" ng-disabled="loading">
+            <span ng-show="!loading">Sign In</span>
+            <span ng-show="loading">Signing in…</span>
+        </button>
+
+        <p class="text-center text-muted mt-3" style="font-size:12px;">
+            Official access only. Unauthorized access is logged.
+        </p>
+    </div>
+</div>
