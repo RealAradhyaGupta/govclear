@@ -14,7 +14,7 @@ const login = async (req, res, next) => {
             return res.status(400).json({ success: false, message: 'Email and password are required' });
         }
 
-        const official = await Official.findOne({ email: email.toLowerCase().trim() });
+        const official = await Official.findOne({ email: email.toLowerCase().trim() }).select('+passwordHash');
         if (!official || !official.isActive) {
             return res.status(401).json({ success: false, message: 'Invalid credentials' });
         }

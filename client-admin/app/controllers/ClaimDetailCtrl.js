@@ -57,7 +57,6 @@ angular.module('govClearAdmin').controller('ClaimDetailCtrl', [
                 // Pre-select currently assigned officer (reads through child scope)
                 var at = $scope.claim.assignedTo;
                 $scope.assignment.officerId = (at && at._id) ? at._id : (at || '');
-                console.log('Claim loaded:', $scope.claim.claimId, '| assignedTo:', $scope.claim.assignedTo);
             }).catch(function (err) {
                 console.error('Load claim error', err);
             });
@@ -68,7 +67,6 @@ angular.module('govClearAdmin').controller('ClaimDetailCtrl', [
                 // API returns { success:true, officers:[...] }
                 // handle() unwraps res.data so we receive the object directly
                 $scope.officers = res.officers || res.data || [];
-                console.log('Officers loaded:', $scope.officers.length, $scope.officers.map(function (o) { return o.name; }));
             }).catch(function (err) {
                 console.error('Load officers error', err);
             });
@@ -93,8 +91,6 @@ angular.module('govClearAdmin').controller('ClaimDetailCtrl', [
         // ── Officer assignment ─────────────────────────────────────────────────
 
         $scope.assignOfficer = function () {
-            console.log('assignOfficer called | assignment.officerId:', $scope.assignment.officerId);
-
             if (!$scope.assignment.officerId || $scope.assignment.officerId === '') {
                 $scope.assignError = 'Please select an officer first.';
                 return;

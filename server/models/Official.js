@@ -20,6 +20,7 @@ const officialSchema = new mongoose.Schema(
         passwordHash: {
             type: String,
             required: [true, 'Password is required'],
+            select: false,
         },
 
         role: {

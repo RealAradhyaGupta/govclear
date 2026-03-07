@@ -42,7 +42,7 @@ const errorHandler = (err, req, res, next) => {
     if (err instanceof multer.MulterError) {
         statusCode = 400;
         const multerMessages = {
-            LIMIT_FILE_SIZE: 'File too large. Maximum size is 5 MB.',
+            LIMIT_FILE_SIZE: 'File too large. Maximum size is 10 MB.',
             LIMIT_FILE_COUNT: 'Too many files. Maximum is 5 files.',
             LIMIT_UNEXPECTED_FILE: 'Unexpected field name in file upload.',
         };

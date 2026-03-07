@@ -161,9 +161,7 @@
                         <option ng-repeat="o in officers" value="{{o._id}}">{{o.name}} — {{o.department}}</option>
                     </select>
 
-                    <div style="font-size:12px;color:#6B7280;margin-bottom:12px">
-                        Selected ID: {{assignment.officerId || 'none'}}
-                    </div>
+
 
                     <div class="alert alert-danger py-2 mb-2" style="font-size:13px" ng-show="assignError">
                         <span class="material-symbols-outlined"

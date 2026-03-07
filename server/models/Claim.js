@@ -28,9 +28,8 @@ const claimSchema = new mongoose.Schema(
 
     citizenPhone: {
       type: String,
-      required: [true, 'Citizen phone is required'],
       validate: {
-        validator: (v) => /^[6-9]\d{9}$/.test(v),
+        validator: (v) => !v || /^[6-9]\d{9}$/.test(v),
         message: 'Please enter a valid 10-digit Indian mobile number',
       },
     },
